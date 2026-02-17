@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Silver Racing | F1 in Schools</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue-deep: #0a3a89;
+    --blue-dark: #071d4a;
+    --blue-mid: #0d4db3;
+    --blue-light: #1a6fd4;
+    --blue-pale: #2a8aff;
+    --blue-glow: #4fa3ff;
+    --white: #ffffff;
+    --white-dim: rgba(255,255,255,0.7);
+    --white-faint: rgba(255,255,255,0.15);
+    --accent: #7dc4ff;
+    --silver: #c8d8f0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--blue-dark);
+    color: var(--white);
+    font-family: 'Rajdhani', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(7,29,74,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(77,163,255,0.2);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .nav-logo {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900; font-size: 1.1rem;
+    color: var(--white);
+    letter-spacing: 0.15em;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--blue-glow); }
+  .nav-links { display: flex; gap: 0.2rem; list-style: none; }
+  .nav-links a {
+    color: var(--white-dim);
+    text-decoration: none;
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    font-weight: 500;
+    padding: 0.4rem 0.7rem;
+    border-radius: 4px;
+    transition: all 0.2s;
+    text-transform: uppercase;
+  }
+  .nav-links a:hover { color: var(--white); background: var(--white-faint); }
+
+  /* ── SECTIONS ── */
+  section { min-height: 100vh; padding: 80px 0 60px; }
+
+  /* ── HERO ── */
+  #home {
+    position: relative;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    padding: 60px 2rem;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(13,77,179,0.5) 0%, transparent 70%),
+                radial-gradient(ellipse 60% 40% at 80% 100%, rgba(10,58,137,0.4) 0%, transparent 60%),
+                linear-gradient(160deg, #07193d 0%, #071d4a 40%, #091e4f 100%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image: 
+      linear-gradient(rgba(79,163,255,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(79,163,255,0.05) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 100% 100% at 50% 50%, black 30%, transparent 80%);
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 800px; }
+  .hero-tag {
+    display: inline-block;
+    border: 1px solid rgba(79,163,255,0.4);
+    color: var(--accent);
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    padding: 0.3rem 1rem;
+    border-radius: 2px;
+    margin-bottom: 1.5rem;
+    background: rgba(79,163,255,0.08);
+  }
+  .hero-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(2.8rem, 8vw, 5.5rem);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+  }
+  .hero-title .silver { color: var(--silver); }
+  .hero-title .racing { color: var(--blue-glow); }
+  .hero-subtitle {
+    font-size: 1rem;
+    color: var(--white-dim);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+  }
+
+  /* Car image placeholder */
+  .car-display {
+    position: relative;
+    width: 100%; max-width: 700px;
+    margin: 2rem auto;
+  }
+  .car-img-placeholder {
+    width: 100%; aspect-ratio: 16/7;
+    border: 1px solid rgba(79,163,255,0.25);
+    border-radius: 8px;
+    background: linear-gradient(135deg, rgba(13,77,179,0.2), rgba(10,58,137,0.1));
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 0.75rem;
+    color: rgba(79,163,255,0.5);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    position: relative; overflow: hidden;
+  }
+  .car-img-placeholder::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(79,163,255,0.05), transparent);
+    animation: shimmer 3s infinite;
+  }
+  @keyframes shimmer { 0%,100%{opacity:0} 50%{opacity:1} }
+  .car-icon { font-size: 2.5rem; opacity: 0.4; }
+
+  .hero-usps {
+    display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+    margin-top: 1.5rem;
+  }
+  .usp-pill {
+    display: flex; align-items: center; gap: 0.5rem;
+    background: rgba(79,163,255,0.1);
+    border: 1px solid rgba(79,163,255,0.2);
+    padding: 0.45rem 1rem;
+    border-radius: 100px;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* ── TEAM ── */
+  #team {
+    background: linear-gradient(180deg, var(--blue-dark), #081f51);
+    padding: 80px 2rem 60px;
+  }
+  .section-header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+  .section-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--blue-glow);
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+  .section-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+  .section-title span { color: var(--blue-glow); }
+  .section-divider {
+    width: 60px; height: 2px;
+    background: linear-gradient(90deg, var(--blue-mid), var(--blue-glow));
+    margin: 1rem auto 0;
+  }
+
+  .team-tabs {
+    display: flex; justify-content: center; gap: 0.5rem;
+    margin-bottom: 2.5rem;
+  }
+  .team-tab {
+    background: transparent;
+    border: 1px solid rgba(79,163,255,0.3);
+    color: var(--white-dim);
+    padding: 0.5rem 1.5rem;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 3px;
+    transition: all 0.2s;
+  }
+  .team-tab.active, .team-tab:hover {
+    background: var(--blue-mid);
+    border-color: var(--blue-glow);
+    color: var(--white);
+  }
+
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    max-width: 1100px; margin: 0 auto;
+  }
+  .team-grid.hidden { display: none; }
+
+  .member-card {
+    background: linear-gradient(135deg, rgba(13,77,179,0.15), rgba(10,58,137,0.08));
+    border: 1px solid rgba(79,163,255,0.18);
+    border-radius: 8px;
+    padding: 1.8rem;
+    transition: transform 0.25s, border-color 0.25s;
+    position: relative; overflow: hidden;
+  }
+  .member-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--blue-glow), transparent);
+    opacity: 0; transition: opacity 0.25s;
+  }
+  .member-card:hover { transform: translateY(-4px); border-color: rgba(79,163,255,0.4); }
+  .member-card:hover::before { opacity: 1; }
+
+  .member-photo {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue-mid), var(--blue-deep));
+    border: 2px solid rgba(79,163,255,0.3);
+    margin-bottom: 1rem;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; color: rgba(79,163,255,0.5);
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--accent);
+  }
+  .member-role {
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--blue-glow);
+    margin-bottom: 0.3rem;
+  }
+  .member-name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+  }
+  .member-bio {
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--white-dim);
+  }
+
+  /* ── ENGINEERING ── */
+  #engineering {
+    background: #071d4a;
+    padding: 80px 2rem 60px;
+  }
+  .bio-hero {
+    max-width: 900px; margin: 0 auto 3rem;
+    text-align: center;
+  }
+  .bio-tagline {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+    color: var(--blue-glow);
+    letter-spacing: 0.15em;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+  }
+  .bio-headline {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+  .bio-intro {
+    color: var(--white-dim);
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  .components-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    max-width: 1100px; margin: 0 auto;
+  }
+  .component-card {
+    background: linear-gradient(145deg, rgba(13,77,179,0.12), rgba(7,29,74,0.6));
+    border: 1px solid rgba(79,163,255,0.18);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .component-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 60px rgba(10,58,137,0.4);
+  }
+  .component-img {
+    width: 100%; aspect-ratio: 16/9;
+    background: linear-gradient(135deg, rgba(13,77,179,0.3), rgba(7,29,74,0.4));
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 0.5rem;
+    border-bottom: 1px solid rgba(79,163,255,0.15);
+    color: rgba(79,163,255,0.4);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    position: relative; overflow: hidden;
+  }
+  .component-img-icon { font-size: 2rem; opacity: 0.3; }
+  .component-img-label { font-family: 'Orbitron', sans-serif; font-size: 0.65rem; }
+
+  .img-split {
+    display: flex; gap: 1px; width: 100%; height: 100%;
+  }
+  .img-half {
+    flex: 1; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 0.3rem;
+    font-size: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: rgba(79,163,255,0.35);
+  }
+  .img-half:first-child { background: rgba(13,77,179,0.15); }
+  .img-half:last-child { background: rgba(10,58,137,0.1); border-left: 1px solid rgba(79,163,255,0.1); }
+  .img-half span { font-size: 1.6rem; opacity: 0.25; }
+
+  .component-body { padding: 1.5rem; }
+  .component-name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem; font-weight: 700;
+    margin-bottom: 0.2rem;
+  }
+  .component-bio-badge {
+    display: inline-block;
+    background: rgba(79,163,255,0.1);
+    border: 1px solid rgba(79,163,255,0.25);
+    color: var(--accent);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.6rem;
+    border-radius: 2px;
+    margin-bottom: 1rem;
+  }
+  .component-points { list-style: none; margin-bottom: 0; }
+  .component-points li {
+    display: flex; gap: 0.6rem;
+    font-size: 0.85rem; line-height: 1.55;
+    color: var(--white-dim);
+    padding: 0.35rem 0;
+    border-bottom: 1px solid rgba(79,163,255,0.07);
+  }
+  .component-points li:last-child { border-bottom: none; }
+  .component-points li::before {
+    content: '▸';
+    color: var(--blue-glow);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ── ENTERPRISE ── */
+  #enterprise {
+    background: linear-gradient(180deg, #071d4a, #0a3a89 200%);
+    padding: 80px 2rem 60px;
+  }
+  .enterprise-categories {
+    max-width: 1100px; margin: 0 auto;
+    display: flex; flex-direction: column; gap: 3rem;
+  }
+  .ent-category-label {
+    display: flex; align-items: center; gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .ent-cat-tag {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.3rem 1rem;
+    border-radius: 3px;
+    font-weight: 700;
+  }
+  .ent-cat-tag.social { background: rgba(79,163,255,0.15); color: #7dc4ff; border: 1px solid rgba(79,163,255,0.3); }
+  .ent-cat-tag.economic { background: rgba(41,185,112,0.12); color: #5de8a0; border: 1px solid rgba(41,185,112,0.25); }
+  .ent-cat-tag.environmental { background: rgba(60,180,100,0.1); color: #7deeab; border: 1px solid rgba(60,180,100,0.2); }
+  .ent-line { flex: 1; height: 1px; background: linear-gradient(90deg, rgba(79,163,255,0.2), transparent); }
+
+  .ent-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+  }
+  .ent-card {
+    background: rgba(10,58,137,0.12);
+    border: 1px solid rgba(79,163,255,0.15);
+    border-radius: 8px;
+    padding: 1.4rem 1.5rem;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .ent-card:hover {
+    border-color: rgba(79,163,255,0.35);
+    background: rgba(13,77,179,0.18);
+  }
+  .ent-card-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+    color: var(--accent);
+  }
+  .ent-card-main {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--white-dim);
+    margin-bottom: 0.5rem;
+  }
+  .ent-card-outcome {
+    font-size: 0.78rem;
+    color: rgba(79,163,255,0.6);
+    font-style: italic;
+  }
+
+  /* ── COLLABORATIONS ── */
+  #collaborations {
+    background: #071c47;
+    padding: 80px 2rem 60px;
+  }
+  .collab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    max-width: 900px; margin: 0 auto;
+  }
+  .collab-card {
+    background: rgba(13,77,179,0.1);
+    border: 1px solid rgba(79,163,255,0.15);
+    border-radius: 8px;
+    aspect-ratio: 4/3;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 0.75rem;
+    transition: all 0.2s;
+    padding: 1.5rem;
+    text-align: center;
+  }
+  .collab-card:hover {
+    border-color: rgba(79,163,255,0.35);
+    background: rgba(13,77,179,0.2);
+    transform: translateY(-3px);
+  }
+  .collab-logo-box {
+    width: 64px; height: 64px;
+    background: rgba(79,163,255,0.08);
+    border: 1px dashed rgba(79,163,255,0.25);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.55rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(79,163,255,0.35);
+    text-align: center;
+  }
+  .collab-name {
+    font-size: 0.85rem; font-weight: 600;
+    color: var(--white-dim);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── SOCIALS ── */
+  #socials {
+    background: var(--blue-dark);
+    padding: 80px 2rem 60px;
+    text-align: center;
+  }
+  .socials-inner { max-width: 600px; margin: 0 auto; }
+  .socials-desc {
+    color: var(--white-dim);
+    font-size: 1rem;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+  }
+  .socials-links {
+    display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center;
+  }
+  .social-link {
+    display: flex; align-items: center; gap: 0.6rem;
+    background: rgba(13,77,179,0.15);
+    border: 1px solid rgba(79,163,255,0.25);
+    color: var(--white);
+    text-decoration: none;
+    padding: 0.7rem 1.5rem;
+    border-radius: 5px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    transition: all 0.2s;
+  }
+  .social-link:hover {
+    background: var(--blue-mid);
+    border-color: var(--blue-glow);
+    transform: translateY(-2px);
+  }
+  .social-link svg { width: 18px; height: 18px; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: rgba(7,25,61,0.9);
+    border-top: 1px solid rgba(79,163,255,0.1);
+    padding: 2rem;
+    text-align: center;
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 0.05em;
+  }
+  .footer-logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--white-dim);
+    margin-bottom: 0.5rem;
+  }
+  .footer-logo span { color: var(--blue-glow); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up { animation: fadeUp 0.7s ease forwards; }
+  .delay-1 { animation-delay: 0.1s; opacity: 0; }
+  .delay-2 { animation-delay: 0.25s; opacity: 0; }
+  .delay-3 { animation-delay: 0.4s; opacity: 0; }
+  .delay-4 { animation-delay: 0.55s; opacity: 0; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .hero-title { font-size: 2.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#home" class="nav-logo">SILVER<span>RACING</span></a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#engineering">Engineering</a></li>
+    <li><a href="#enterprise">Enterprise</a></li>
+    <li><a href="#collaborations">Collaborations</a></li>
+    <li><a href="#socials">Socials</a></li>
+  </ul>
+</nav>
+
+<!-- ── HOME ── -->
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-tag fade-up">F1 in Schools · Wales · 2024–25</div>
+    <h1 class="hero-title fade-up delay-1">
+      <span class="silver">SILVER</span><br>
+      <span class="racing">RACING</span>
+    </h1>
+    <p class="hero-subtitle fade-up delay-2">Speed · Sustainability · Science</p>
+
+    <!-- CAR IMAGE -->
+    <div class="car-display fade-up delay-3">
+      <div class="car-img-placeholder">
+        <div class="car-icon">🏎</div>
+        <span>Car Photo — Upload your image here</span>
+        <span style="font-size:0.65rem;opacity:0.6;">(Replace this placeholder with your car photo)</span>
+      </div>
+    </div>
+
+    <div class="hero-usps fade-up delay-4">
+      <div class="usp-pill">🏴󠁧󠁢󠁷󠁬󠁳󠁿 Welsh Team</div>
+      <div class="usp-pill">🌿 Sustainable</div>
+      <div class="usp-pill">🐋 Biomimicry</div>
+      <div class="usp-pill">💧 Hydro-Inspired</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TEAM ── -->
+<section id="team">
+  <div class="section-header">
+    <span class="section-label">The People Behind the Car</span>
+    <h2 class="section-title">MEET THE <span>TEAM</span></h2>
+    <div class="section-divider"></div>
+  </div>
+
+  <div class="team-tabs">
+    <button class="team-tab active" onclick="showTeam('enterprise')">Enterprise</button>
+    <button class="team-tab" onclick="showTeam('engineering')">Engineering</button>
+  </div>
+
+  <!-- Enterprise Team -->
+  <div class="team-grid" id="enterprise-team">
+    <div class="member-card">
+      <div class="member-photo">AK</div>
+      <div class="member-role">Project Manager</div>
+      <div class="member-name">Aryav Khurana</div>
+      <p class="member-bio">Aryav leads, organises, and oversees tasks to achieve goals. He fosters collaboration, motivating the team and keeping everyone focused on high-performance outcomes.</p>
+    </div>
+    <div class="member-card">
+      <div class="member-photo">KK</div>
+      <div class="member-role">Social Media & Marketing</div>
+      <div class="member-name">Kavya Kedia</div>
+      <p class="member-bio">Kavya handles sponsorships and promotes presence throughout social media and other marketing strategies. Her creativity and strategic thinking help enhance the team's engagement.</p>
+    </div>
+    <div class="member-card">
+      <div class="member-photo">SJ</div>
+      <div class="member-role">Accounting & Finance</div>
+      <div class="member-name">Suki Jiang</div>
+      <p class="member-bio">Suki manages the team's finances and growth. She oversees the financial aspects, ensuring budgets are maintained, expenses tracked, and resources allocated effectively.</p>
+    </div>
+  </div>
+
+  <!-- Engineering Team -->
+  <div class="team-grid hidden" id="engineering-team">
+    <div class="member-card">
+      <div class="member-photo">AK</div>
+      <div class="member-role">Project Manager</div>
+      <div class="member-name">Aryav Khurana</div>
+      <p class="member-bio">Aryav leads, organises, and oversees tasks to achieve goals. He fosters collaboration, motivating the team and keeping everyone focused on high-performance outcomes.</p>
+    </div>
+    <div class="member-card">
+      <div class="member-photo">DY</div>
+      <div class="member-role">Design Engineer</div>
+      <div class="member-name">Dylan Yang</div>
+      <p class="member-bio">Dylan is responsible for car development and technical performance. He designs the entire car using CAD software, ensuring precision and functionality in every aspect of the vehicle.</p>
+    </div>
+    <div class="member-card">
+      <div class="member-photo">LM</div>
+      <div class="member-role">Manufacturing Engineer</div>
+      <div class="member-name">Layla Madigan</div>
+      <p class="member-bio">Layla manages the assembly and testing of the finished car. She oversees the final stages, including assembling all components and ensuring everything fits together perfectly.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── ENGINEERING ── -->
+<section id="engineering">
+  <div class="section-header">
+    <span class="section-label">Nature-Inspired Engineering</span>
+    <h2 class="section-title">BIOMIMICRY & <span>DESIGN</span></h2>
+    <div class="section-divider"></div>
+  </div>
+
+  <div class="bio-hero">
+    <p class="bio-tagline">Why only trust humans?</p>
+    <h3 class="bio-headline">Nature has the answers.</h3>
+    <p class="bio-intro">Every component of the Silver Racing car draws inspiration from the natural world — combining millions of years of evolutionary optimisation with cutting-edge F1 engineering.</p>
+  </div>
+
+  <div class="components-grid">
+
+    <!-- WHEEL SUPPORT -->
+    <div class="component-card">
+      <div class="component-img">
+        <div class="img-split">
+          <div class="img-half">
+            <span>🐋</span>
+            <div>Beluga Whale</div>
+            <div>Inspiration</div>
+          </div>
+          <div class="img-half">
+            <span>🔩</span>
+            <div>Wheel Support</div>
+            <div>Component Photo</div>
+          </div>
+        </div>
+      </div>
+      <div class="component-body">
+        <div class="component-name">Wheel Support</div>
+        <div class="component-bio-badge">🐋 Beluga Whale</div>
+        <ul class="component-points">
+          <li>Splits airflow into multiple thin channels, reducing wake turbulence</li>
+          <li>Increases velocity of air over the wheel support surface</li>
+          <li>Reduces likelihood of air detaching from the surface</li>
+          <li>Stabilises turbulent air created by the helmet</li>
+          <li>Beluga-inspired loft integrated between halo and CO₂ canister chamber, minimising parasitic drag</li>
+          <li>Studies show up to <strong style="color:var(--accent)">21%</strong> improvement in aerodynamic efficiency over conventional designs</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- WHEELS -->
+    <div class="component-card">
+      <div class="component-img">
+        <div class="img-split">
+          <div class="img-half">
+            <span>⭐</span>
+            <div>Starfish</div>
+            <div>Inspiration</div>
+          </div>
+          <div class="img-half">
+            <span>⚙️</span>
+            <div>Wheels</div>
+            <div>Component Photo</div>
+          </div>
+        </div>
+      </div>
+      <div class="component-body">
+        <div class="component-name">Wheels</div>
+        <div class="component-bio-badge">⭐ Starfish</div>
+        <ul class="component-points">
+          <li>Inspired by the natural geometry of an underwater starfish</li>
+          <li>Minimises material usage while maximising structural integrity</li>
+          <li>Structure is proven to be <strong style="color:var(--accent)">five times stronger than steel</strong></li>
+          <li>Effectively maintains structural integrity whilst reducing costs long-term</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- FRONT NOSE CONE -->
+    <div class="component-card">
+      <div class="component-img">
+        <div class="img-split">
+          <div class="img-half">
+            <span>🐦</span>
+            <div>Kingfisher</div>
+            <div>Inspiration</div>
+          </div>
+          <div class="img-half">
+            <span>🔺</span>
+            <div>Front Nose Cone</div>
+            <div>Component Photo</div>
+          </div>
+        </div>
+      </div>
+      <div class="component-body">
+        <div class="component-name">Front Wing / Nose Cone</div>
+        <div class="component-bio-badge">🐦 Kingfisher</div>
+        <ul class="component-points">
+          <li>Kingfisher beak renowned for generating minimal turbulence in both air and water</li>
+          <li>First point of contact with airflow — ideal for the nose cone application</li>
+          <li>Significantly reduces parasitic drag at the front of the car</li>
+          <li>Minimising turbulence at the nose ensures smoother airflow over the entire car</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── ENTERPRISE ── -->
+<section id="enterprise">
+  <div class="section-header">
+    <span class="section-label">Beyond the Track</span>
+    <h2 class="section-title">ENTERPRISE <span>ACTIVITIES</span></h2>
+    <div class="section-divider"></div>
+  </div>
+
+  <div class="enterprise-categories">
+
+    <!-- SOCIAL -->
+    <div>
+      <div class="ent-category-label">
+        <div class="ent-cat-tag social">Social</div>
+        <div class="ent-line"></div>
+      </div>
+      <div class="ent-cards">
+        <div class="ent-card">
+          <div class="ent-card-title">Mentoring</div>
+          <p class="ent-card-main">Mentored younger F1 in Schools teams, helping refine pit displays and portfolios. Focused on inspiring and preparing the next generation for success.</p>
+        </div>
+        <div class="ent-card">
+          <div class="ent-card-title">Girls in STEM</div>
+          <p class="ent-card-main">Volunteered and collaborated with Girlguiding Cymru. Partnered with CyberFirst Girls to showcase the project to the next generation of girls in STEM.</p>
+        </div>
+        <div class="ent-card">
+          <div class="ent-card-title">Eco Insights</div>
+          <p class="ent-card-main">Talked to students about sustainability and ran a poster competition. Helped inspire the next generation and promote environmental awareness.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ECONOMIC -->
+    <div>
+      <div class="ent-category-label">
+        <div class="ent-cat-tag economic">Economic</div>
+        <div class="ent-line"></div>
+      </div>
+      <div class="ent-cards">
+        <div class="ent-card">
+          <div class="ent-card-title">Budgeting</div>
+          <p class="ent-card-main">Integrated zero-based budgeting principles into our methods. Incorporated into our cash flow spreadsheet to actively justify every expense.</p>
+        </div>
+        <div class="ent-card">
+          <div class="ent-card-title">Sponsor Cupcakes</div>
+          <p class="ent-card-main">Ran a cupcake fundraiser with sponsor-branded toothpicks to promote sponsors throughout school.</p>
+          <p class="ent-card-outcome">Boosted local brand recognition and engaged the school community.</p>
+        </div>
+        <div class="ent-card">
+          <div class="ent-card-title">Sponsor a Wing</div>
+          <p class="ent-card-main">Introduced a new ROI system using three track-tested cars for each Diamond Sponsor. Winning company featured as our logo on the back wing.</p>
+        </div>
+        <div class="ent-card">
+          <div class="ent-card-title">Car Washes</div>
+          <p class="ent-card-main">Ran a teacher car wash to boost brand awareness. Gave free customised ocean-scented air fresheners to all participants.</p>
+        </div>
+        <div class="ent-card">
+          <div class="ent-card-title">Fundraising</div>
+          <p class="ent-card-main">Fundraised only when necessary, making us more interconnected with our community whilst raising funds responsibly.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ENVIRONMENTAL -->
+    <div>
+      <div class="ent-category-label">
+        <div class="ent-cat-tag environmental">Environmental</div>
+        <div class="ent-line"></div>
+      </div>
+      <div class="ent-cards">
+        <div class="ent-card">
+          <div class="ent-card-title">E-PLA Usage</div>
+          <p class="ent-card-main">Used E-PLA for testing instead of conventional PLA. Reduced overall carbon emissions and waste from 3D printing as it fully decomposes.</p>
+        </div>
+        <div class="ent-card">
+          <div class="ent-card-title">Whale Adoption 🐋</div>
+          <p class="ent-card-main">Adopted a whale named <strong style="color:var(--accent)">"Coral"</strong> for the duration of the season. Helped support the Whale and Dolphin Conservation organisation.</p>
+        </div>
+        <div class="ent-card">
+          <div class="ent-card-title">Litter Picking</div>
+          <p class="ent-card-main">Organised a local litter pick and tree planting to engage both school and the wider community. Raised awareness of environmental responsibility and improved the local area.</p>
+        </div>
+        <div class="ent-card">
+          <div class="ent-card-title">Reusability</div>
+          <p class="ent-card-main">Repurposed materials to reduce waste and promote sustainability. Created a fundraiser race track using items from home, saving money and cutting environmental impact.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── COLLABORATIONS ── -->
+<section id="collaborations">
+  <div class="section-header">
+    <span class="section-label">Working Together</span>
+    <h2 class="section-title">OUR <span>COLLABORATIONS</span></h2>
+    <div class="section-divider"></div>
+  </div>
+
+  <div class="collab-grid">
+    <div class="collab-card">
+      <div class="collab-logo-box">Logo Here</div>
+      <div class="collab-name">Whale & Dolphin<br>Conservation</div>
+    </div>
+    <div class="collab-card">
+      <div class="collab-logo-box">Logo Here</div>
+      <div class="collab-name">Girlguiding<br>Cymru</div>
+    </div>
+    <div class="collab-card">
+      <div class="collab-logo-box">Logo Here</div>
+      <div class="collab-name">CyberFirst<br>Girls</div>
+    </div>
+    <div class="collab-card">
+      <div class="collab-logo-box">Logo Here</div>
+      <div class="collab-name">Sponsor<br>Placeholder</div>
+    </div>
+    <div class="collab-card">
+      <div class="collab-logo-box">Logo Here</div>
+      <div class="collab-name">Sponsor<br>Placeholder</div>
+    </div>
+    <div class="collab-card">
+      <div class="collab-logo-box">Logo Here</div>
+      <div class="collab-name">Sponsor<br>Placeholder</div>
+    </div>
+  </div>
+  <p style="text-align:center;margin-top:1.5rem;font-size:0.8rem;color:rgba(255,255,255,0.3);letter-spacing:0.05em;">Replace placeholders with sponsor/partner logos &amp; names</p>
+</section>
+
+<!-- ── SOCIALS ── -->
+<section id="socials">
+  <div class="section-header">
+    <span class="section-label">Follow the Journey</span>
+    <h2 class="section-title">FIND <span>US ONLINE</span></h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="socials-inner">
+    <p class="socials-desc">Stay up to date with our build progress, competition updates, and behind-the-scenes content. Follow Silver Racing across our platforms.</p>
+    <div class="socials-links">
+      <a href="#" class="social-link">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        Instagram
+      </a>
+      <a href="#" class="social-link">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.3 6.3 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.77 1.52V6.76a4.85 4.85 0 01-1-.07z"/></svg>
+        TikTok
+      </a>
+      <a href="#" class="social-link">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        LinkedIn
+      </a>
+    </div>
+    <p style="margin-top:1.5rem;font-size:0.78rem;color:rgba(255,255,255,0.3);">Update the href="#" links above with your actual social media URLs</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">SILVER<span>RACING</span></div>
+  <p>F1 in Schools · Wales · 2024–25 Season</p>
+  <p style="margin-top:0.5rem">silverracing.com</p>
+</footer>
+
+<script>
+  function showTeam(type) {
+    document.getElementById('enterprise-team').classList.toggle('hidden', type !== 'enterprise');
+    document.getElementById('engineering-team').classList.toggle('hidden', type !== 'engineering');
+    document.querySelectorAll('.team-tab').forEach((btn, i) => {
+      btn.classList.toggle('active', (type === 'enterprise' && i === 0) || (type === 'engineering' && i === 1));
+    });
+  }
+</script>
+</body>
+</html>
